@@ -1,0 +1,51 @@
+Test Case ID,Title,Precondition,Steps,Test Data,Expected Result,Priority,Type,Automatable
+TC001,Open careers page (Smoke),Browser started and base URL reachable,"1) Navigate to careers portal home
+2) Wait for main page to load","N/A","Page title and primary heading appear; key elements (jobs list, search) visible; HTTP 200",High,Smoke,Yes
+TC002,Search jobs by keyword (Functional),On careers page,"1) Enter \"software engineer\" in search box
+2) Click search
+3) Wait for results","software engineer","Results list contains roles with keyword; count > 0",High,Functional,Yes
+TC003,Filter by location and job type (Functional),On job results page,"1) Open location dropdown and select \"Mumbai\"
+2) Open job-type multiselect and select \"Full-time\"
+3) Apply filters
+4) Wait for results","Location = Mumbai; Job Type = Full-time","Results updated to match filters; each item shows Mumbai and Full-time",High,Functional,Yes
+TC004,Custom multiselect behavior (UI),On filters panel,"1) Open custom multiselect
+2) Select multiple options
+3) Deselect one option
+4) Close multiselect and reopen","Any 2 options","Selected tags show correctly; deselection removes tag; state preserved on close/open",Medium,UI,Yes
+TC005,Autocomplete suggestions (UI/Functional),Search field with autocomplete enabled,"1) Type \"Java\" slowly into search
+2) Observe suggestions
+3) Select a suggestion","Java","Relevant suggestions appear within timeout; selecting suggestion populates field and triggers search if applicable",Medium,Functional,Yes
+TC006,Radio buttons selection and submission (Functional),On application form with radio options,"1) Select each radio option in turn
+2) Submit form with each choice","relocation = Yes/No","Selected radio is submitted and reflected in submitted data confirmation",Medium,Functional,Yes
+TC007,File upload (happy path) (File-upload),On application form with CV upload control,"1) Click upload
+2) Choose accepted file (pdf or docx) under allowed size
+3) Submit form","resume.pdf (valid size & extension)","File accepted; upload progress completes; file name displayed; form submission succeeds",High,Functional,Yes
+TC008,File upload (invalid file type/size) (Negative),On upload control,"1) Upload an invalid file type (e.g., .exe) or a file exceeding allowed size
+2) Observe validation message","malware.exe; huge_file.pdf (>limit)","Proper error message displayed; form cannot be submitted until fixed",High,Negative,Yes
+TC009,Form validation (required fields) (Negative),On application form,"1) Leave required fields blank
+2) Click submit","Empty required fields","Inline validation messages shown for each required field; form not submitted",High,Negative,Yes
+TC010,Form validation (invalid email/phone) (Negative),On application form,"1) Enter invalid email (abc@)
+2) Enter invalid phone (short)
+3) Submit","email = abc@; phone = 123","Correct validation messages appear; submission blocked",High,Negative,Yes
+TC011,Save and resume draft (Functional),Partially filled application form,"1) Fill some fields
+2) Click \"Save Draft\"
+3) Return later and open draft","sample partial data","Draft saved and fields restored exactly",Medium,Functional,Maybe
+TC012,Successful end-to-end application submission (E2E/Regression),All required data available and valid resume,"1) Fill entire form
+2) Upload resume
+3) Accept terms
+4) Submit
+5) Wait for confirmation (email or on-screen)","Full profile: valid name, email, phone, resume.pdf","Submission confirmation shown; application record created; confirmation email if applicable",Critical,Regression,Yes
+TC013,Explicit wait handling for dynamic elements (Stability),Page with delayed AJAX content,"1) Trigger content load
+2) Use explicit wait for target element
+3) Validate element appears before timeout","N/A","Test uses explicit wait and passes if element appears; fails gracefully on timeout",Medium,Stability,Yes
+TC014,Browser back/forward behavior (UI),On job details page navigated from results,"1) Open job details from results
+2) Click browser back
+3) Click forward","N/A","Navigation works and state (filters/search) preserved",Low,UI,Yes
+TC015,Accessibility check for form labels and ARIA (Accessibility),On application form,"1) Inspect form fields for labels and ARIA attributes
+2) Test keyboard-only tab navigation","N/A","Every input has associated label or aria-label; keyboard navigation order is logical",Low,Non-functional,Partial
+TC016,Concurrent uploads/submissions (Stress),System can accept multiple submissions,"1) Simulate multiple concurrent form submissions (e.g., 10 users)
+2) Observe server responses","10 distinct application payloads","System accepts or degrades gracefully; no data loss",Low,Performance,Yes
+TC017,Link and external redirect sanity (Functional),Job detail page with external Apply link,"1) Click external links from job detail
+2) Verify target domain and no open redirect","N/A","Link opens intended external domain; no suspicious redirects",Low,Functional,Yes
+TC018,Localization / Date formatting (Functional),Site supports multiple locales,"1) Switch locale
+2) Observe date formats and localized strings","locale = en-IN, en-US","Dates and strings localized properly; formats adapt to locale",Low,Functional,Yes
